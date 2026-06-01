@@ -882,9 +882,54 @@ ul {
   color: var(--color-accent);
 }
 
+.contact__hours-special {
+  margin-top: 24px;
+}
+
+.contact__hours-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+.contact__hours-list {
+  margin: 0 0 16px 0;
+  padding-left: 0;
+}
+
+.contact__hours-list li {
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  padding: 4px 0 4px 18px;
+  position: relative;
+}
+
+.contact__hours-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 11px;
+  width: 6px;
+  height: 6px;
+  background: var(--color-accent);
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
+
 .contact__hours p {
   color: var(--color-text-muted);
   font-size: 0.9rem;
+}
+
+.contact__details a[href^="https://maps"] {
+  line-height: 1.5;
+  transition: color var(--transition);
+}
+
+.contact__details a[href^="https://maps"]:hover {
+  color: var(--color-accent);
 }
 
 .contact__form {
