@@ -1,116 +1,119 @@
-(function () {
+/* ============================================================
+   Street Matrix — Main JavaScript
+   ============================================================ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  initHeader();
+  initMobileNav();
+  initScrollAnimations();
+  initForms();
+});
+
+/* --- Sticky Header --- */
+function initHeader() {
   const header = document.getElementById('header');
+  if (!header) return;
+
+  const onScroll = () => {
+    header.classList.toggle('header--scrolled', window.scrollY > 60);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+
+/* --- Mobile Navigation --- */
+function initMobileNav() {
+  const toggle = document.getElementById('navToggle');
   const nav = document.getElementById('nav');
-  const navToggle = document.getElementById('navToggle');
-  const navBackdrop = document.getElementById('navBackdrop');
-  const navLinks = document.querySelectorAll('.nav__link');
-  const contactForm = document.getElementById('contactForm');
+  if (!toggle || !nav) return;
 
-  function setNavOpen(isOpen) {
-    nav.classList.toggle('open', isOpen);
-    navToggle.classList.toggle('active', isOpen);
-    document.body.classList.toggle('nav-open', isOpen);
-    if (navBackdrop) {
-      navBackdrop.classList.toggle('visible', isOpen);
-      navBackdrop.setAttribute('aria-hidden', String(!isOpen));
+  toggle.addEventListener('click', () => {
+    nav.classList.toggle('open');
+    toggle.classList.toggle('active');
+    document.body.style.overflow = nav.classList.contains('open') ? 'hidden' : '';
+  });
+
+  nav.querySelectorAll('.nav__link').forEach(link => {
+    link.addEventListener('click', () => {
+      nav.classList.remove('open');
+      toggle.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!nav.contains(e.target) && !toggle.contains(e.target) && nav.classList.contains('open')) {
+      nav.classList.remove('open');
+      toggle.classList.remove('active');
+      document.body.style.overflow = '';
     }
-    navToggle.setAttribute('aria-expanded', String(isOpen));
-  }
-
-  function closeNav() {
-    setNavOpen(false);
-  }
-
-  // Sticky header on scroll
-  window.addEventListener('scroll', () => {
-    header.classList.toggle('scrolled', window.scrollY > 50);
-  }, { passive: true });
-
-  // Mobile nav toggle
-  navToggle.addEventListener('click', () => {
-    setNavOpen(!nav.classList.contains('open'));
   });
+}
 
-  if (navBackdrop) {
-    navBackdrop.addEventListener('click', closeNav);
-  }
+/* --- Scroll Animations --- */
+function initScrollAnimations() {
+  const elements = document.querySelectorAll('[data-animate]');
+  if (!elements.length) return;
 
-  // Close mobile nav on link click
-  navLinks.forEach((link) => {
-    link.addEventListener('click', closeNav);
-  });
-
-  document.querySelector('.nav__cta-mobile')?.addEventListener('click', closeNav);
-
-  // Close on escape
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeNav();
-  });
-
-  // Close nav on resize to desktop
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 900) closeNav();
-  });
-
-  // Active nav link on scroll
-  const sections = document.querySelectorAll('section[id]');
-
-  function setActiveNav() {
-    const scrollY = window.scrollY + 120;
-
-    sections.forEach((section) => {
-      const id = section.getAttribute('id');
-      const top = section.offsetTop;
-      const height = section.offsetHeight;
-
-      if (scrollY >= top && scrollY < top + height) {
-        navLinks.forEach((link) => {
-          link.classList.remove('active');
-          if (link.getAttribute('href') === `#${id}`) {
-            link.classList.add('active');
-          }
-        });
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, index) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, index * 100);
+        observer.unobserve(entry.target);
       }
     });
-  }
+  }, {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  });
 
-  window.addEventListener('scroll', setActiveNav);
-  setActiveNav();
+  elements.forEach(el => observer.observe(el));
+}
 
-  // Contact form
+/* --- Forms --- */
+function initForms() {
+  const contactForm = document.getElementById('contactForm');
+  const careerForm = document.getElementById('careerForm');
+  const newsletterForm = document.getElementById('newsletterForm');
+
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      const btn = contactForm.querySelector('button[type="submit"]');
-      const originalText = btn.textContent;
-      btn.textContent = 'Message Sent!';
-      btn.disabled = true;
-      contactForm.reset();
-
-      setTimeout(() => {
-        btn.textContent = originalText;
-        btn.disabled = false;
-      }, 3000);
+      showFormSuccess(contactForm, 'Thank you! We\'ll get back to you soon.');
     });
   }
 
-  // Fade-in on scroll
-  const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -40px 0px' };
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.style.opacity = '1';
-        entry.target.style.transform = 'translateY(0)';
-      }
+  if (careerForm) {
+    careerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      showFormSuccess(careerForm, 'Application submitted! We\'ll review it and get back to you.');
     });
-  }, observerOptions);
+  }
 
-  document.querySelectorAll(
-    '.program-card, .trainer-card, .price-card, .feature, .gallery__item, .about__image, .about__content'
-  ).forEach((el) => {
-    el.style.opacity = '0';
-    el.style.transform = 'translateY(20px)';
-    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-    observer.observe(el);
-  });
-})();
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      showFormSuccess(newsletterForm, 'Subscribed! You\'ll receive our updates.');
+    });
+  }
+}
+
+function showFormSuccess(form, message) {
+  const btn = form.querySelector('button[type="submit"]');
+  const originalText = btn.textContent;
+
+  btn.textContent = message;
+  btn.style.background = '#059669';
+  btn.style.borderColor = '#059669';
+  btn.disabled = true;
+
+  setTimeout(() => {
+    btn.textContent = originalText;
+    btn.style.background = '';
+    btn.style.borderColor = '';
+    btn.disabled = false;
+    form.reset();
+  }, 3000);
+}
