@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Join Street Matrix — careers in urban mobility, road safety, sustainability, and urban planning. Apply for full-time positions and internships.">
+  <title>Careers | Street Matrix</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="logo" aria-label="Street Matrix Home">
+        <span class="logo__text">STREET</span>
+        <span class="logo__accent">MATRIX</span>
+      </a>
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <ul class="nav__list">
+          <li><a href="index.html" class="nav__link">Home</a></li>
+          <li><a href="about.html" class="nav__link">Who We Are</a></li>
+          <li><a href="projects.html" class="nav__link">Our Work</a></li>
+          <li><a href="careers.html" class="nav__link active">Careers</a></li>
+        </ul>
+      </nav>
+      <a href="index.html#contact" class="btn btn--primary btn--sm header__cta">Contact Us</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Page Hero -->
+  <section class="page-hero page-hero--careers">
+    <div class="page-hero__bg"></div>
+    <div class="container page-hero__content">
+      <span class="page-hero__label">Join Us</span>
+      <h1 class="page-hero__title">We Make Big Ideas Happen</h1>
+      <p class="page-hero__subtitle">Are you passionate about research and eager to make a difference?</p>
+    </div>
+  </section>
+
+  <!-- Careers Intro -->
+  <section class="section">
+    <div class="container">
+      <div class="careers-intro" data-animate>
+        <h2 class="section__title">Join Our Team</h2>
+        <p class="section__text">
+          Join hands with us to create impactful solutions in urban mobility, safety, and sustainability. We're looking for innovative talent who share our passion for building better cities.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Application Form -->
+  <section class="section careers-form-section">
+    <div class="container">
+      <div class="careers-form__grid">
+        <div class="careers-form__info" data-animate>
+          <h2 class="section__title">Apply Now</h2>
+          <p class="section__text">Fill out the form to apply for a position at Street Matrix. We'll review your application and get back to you.</p>
+          <div class="careers-form__highlights">
+            <div class="highlight-item">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>Work on impactful urban projects</span>
+            </div>
+            <div class="highlight-item">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>Collaborate with industry experts</span>
+            </div>
+            <div class="highlight-item">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>Contribute to sustainable cities</span>
+            </div>
+            <div class="highlight-item">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              <span>Bengaluru-based office</span>
+            </div>
+          </div>
+        </div>
+        <div class="careers-form__form-wrap" data-animate>
+          <form class="contact-form" id="careerForm">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="careerFirstName">First Name *</label>
+                <input type="text" id="careerFirstName" name="firstName" required>
+              </div>
+              <div class="form-group">
+                <label for="careerLastName">Last Name *</label>
+                <input type="text" id="careerLastName" name="lastName" required>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="careerDob">Date of Birth</label>
+                <input type="date" id="careerDob" name="dob">
+              </div>
+              <div class="form-group">
+                <label for="careerPhone">Phone *</label>
+                <input type="tel" id="careerPhone" name="phone" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="careerEmail">Email Address *</label>
+              <input type="email" id="careerEmail" name="email" required>
+            </div>
+            <div class="form-group">
+              <label for="careerPosition">Position Applying For *</label>
+              <select id="careerPosition" name="position" required>
+                <option value="">Select a position</option>
+                <option value="ui-ux-designer">UI/UX Designer</option>
+                <option value="urban-planner">Urban Planner</option>
+                <option value="transport-engineer">Transport Engineer</option>
+                <option value="data-analyst">Data Analyst</option>
+                <option value="research-associate">Research Associate</option>
+                <option value="intern">Intern</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="careerOrg">Organisation</label>
+              <input type="text" id="careerOrg" name="organisation">
+            </div>
+            <div class="form-group">
+              <label for="careerResume">Link to Your Resume *</label>
+              <input type="url" id="careerResume" name="resume" placeholder="https://drive.google.com/..." required>
+            </div>
+            <button type="submit" class="btn btn--primary btn--block">Submit Application</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Internship -->
+  <section class="section internship">
+    <div class="container">
+      <div class="internship__inner" data-animate>
+        <div class="internship__content">
+          <span class="section__label">Opportunity</span>
+          <h2 class="section__title">Exciting Internship Program</h2>
+          <p class="section__text">
+            Be a part of our dynamic team through an internship that offers hands-on experience in urban mobility, safety, and sustainability projects.
+          </p>
+          <h3 class="internship__subtitle">We're looking for people who are:</h3>
+          <div class="internship__traits">
+            <div class="trait">
+              <div class="trait__icon">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg>
+              </div>
+              <div>
+                <strong>Versatile in Thought</strong>
+                <p>You excel at connecting ideas across various domains.</p>
+              </div>
+            </div>
+            <div class="trait">
+              <div class="trait__icon">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg>
+              </div>
+              <div>
+                <strong>Data-Proficient</strong>
+                <p>You have strong skills in organizing, analyzing, and interpreting data.</p>
+              </div>
+            </div>
+            <div class="trait">
+              <div class="trait__icon">
+                <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg>
+              </div>
+              <div>
+                <strong>Detail-Focused</strong>
+                <p>You're observant and have a knack for precision.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter">
+    <div class="container">
+      <div class="newsletter__inner">
+        <div class="newsletter__content">
+          <h3>Stay Updated</h3>
+          <p>Sign up to receive news and updates from Street Matrix.</p>
+        </div>
+        <form class="newsletter__form" id="newsletterForm">
+          <input type="email" placeholder="Enter your email" required>
+          <button type="submit" class="btn btn--primary">Subscribe</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div class="footer__brand">
+          <a href="index.html" class="logo logo--footer">
+            <span class="logo__text">STREET</span>
+            <span class="logo__accent">MATRIX</span>
+          </a>
+          <p class="footer__tagline">Making cities cleaner, accessible &amp; livable through sustainable urban solutions.</p>
+        </div>
+        <div class="footer__links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">Who We Are</a></li>
+            <li><a href="projects.html">Our Work</a></li>
+            <li><a href="careers.html">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer__links">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="index.html#services">Planning &amp; Design</a></li>
+            <li><a href="index.html#services">Mobility &amp; Safety</a></li>
+            <li><a href="index.html#services">Environment</a></li>
+            <li><a href="index.html#services">Visual Design</a></li>
+          </ul>
+        </div>
+        <div class="footer__links">
+          <h4>Connect</h4>
+          <ul>
+            <li><a href="mailto:contact@streetmatrix.in">contact@streetmatrix.in</a></li>
+            <li><a href="tel:+918035685511">080 3568 5511</a></li>
+            <li><a href="https://maps.app.goo.gl/36tukveA2aPENj6D7" target="_blank" rel="noopener">Bengaluru, Karnataka</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>&copy; 2025 Street Matrix Private Limited. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
